@@ -1,8 +1,23 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/error-tracking-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.4-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/ip-anonymizer` 0.1.1-alpha, which no longer lets the IPv4 address of a client through a 6to4, Teredo or
+  NAT64 address; earlier versions are no longer accepted.
+- Requires `phil/error-tracking` 0.1.2-alpha, which no longer accepts the versions of `phil/ip-anonymizer` before its
+  security fix; earlier versions are no longer accepted.
+
+### Changed
+
+- Requires `phil/url` 0.1.6-alpha, released beside this version; earlier versions are no longer accepted.
 
 ## 0.1.3-alpha - 2026-12-01
 
