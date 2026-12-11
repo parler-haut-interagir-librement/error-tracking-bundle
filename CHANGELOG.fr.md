@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1e330ffa0498b8d55d00cd3631bfeaea3c19ff3dd65c5090111d5a1ac61e4a3e -->
+<!-- phil-dev source-sha256=76eeda87ce15b19a380be03b5d199bfe5d2c1aca4359cdb855a8fd5feb18f15a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,18 @@ Tous les changements notables de `phil/error-tracking-bundle` sont consignés da
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.5-alpha - 2026-12-11
 
-La prochaine version est la 0.1.4-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-twig-component`), pour son durcissement des requêtes auxquelles les composants
+  répondent ; les versions antérieures ne sont plus acceptées.
+- Refuse `easycorp/easyadmin-bundle` avant 5.11 quand il est installé, la 5.11 échappant la valeur formatée de
+  `ColorField` dans son attribut `title` et bornant le numéro de page d'un index ; les avis corrigés en 5.10.1 et 5.10.2
+  (GHSA-c5xv-2j99-45jj, GHSA-79rr-99xc-qph7, GHSA-h56q-w6ch-5948, GHSA-mfxg-4563-r7p4, GHSA-h72x-jh3r-wmqj) restent
+  exclus.
+
+## 0.1.4-alpha - 2026-12-08
 
 ### Sécurité
 

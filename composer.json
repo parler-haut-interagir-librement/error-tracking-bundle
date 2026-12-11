@@ -43,12 +43,12 @@
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
-        "easycorp/easyadmin-bundle": "^5.10.4",
+        "easycorp/easyadmin-bundle": "^5.11",
         "monolog/monolog": "^3.13",
-        "phil/monitoring-bundle": "^0.1.1@dev",
-        "phil/notifications-bundle": "^0.5@dev",
+        "phil/monitoring-bundle": "^0.2@dev",
+        "phil/notifications-bundle": "^0.5@dev || ^0.6@dev",
         "phil/privacy-bundle": "^0.5@dev",
-        "phil/rate-limit-bundle": "^0.2@dev",
+        "phil/rate-limit-bundle": "^0.2@dev || ^0.3@dev",
         "phpunit/phpunit": "^13.4",
         "psr/event-dispatcher": "^1.0",
         "symfony/asset-mapper": "^8.2",
@@ -58,6 +58,7 @@
         "symfony/console": "^8.2",
         "symfony/css-selector": "^8.2",
         "symfony/dom-crawler": "^8.2",
+        "symfony/error-handler": "^8.2",
         "symfony/event-dispatcher": "^8.2",
         "symfony/event-dispatcher-contracts": "^3.8",
         "symfony/framework-bundle": "^8.2",
@@ -70,13 +71,13 @@
         "symfony/security-csrf": "^8.2",
         "symfony/twig-bridge": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-twig-component": "^3.8",
+        "symfony/ux-twig-component": "^3.9",
         "symfony/yaml": "^8.2",
         "twig/extra-bundle": "^3.31",
         "twig/twig": "^3.31.1"
     },
     "conflict": {
-        "easycorp/easyadmin-bundle": "<5.10.4"
+        "easycorp/easyadmin-bundle": "<5.11"
     },
     "suggest": {
         "doctrine/orm": "For the tables added to the schema the ORM generates",
