@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=76eeda87ce15b19a380be03b5d199bfe5d2c1aca4359cdb855a8fd5feb18f15a -->
+<!-- phil-dev source-sha256=5f2a81cbc8d5cfccdefcb048af82e278c863ded69b0c0ac17728c4af6bb80371 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `phil/error-tracking-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-15
+
+### Sécurité
+
+- Refuse `easycorp/easyadmin-bundle` avant la 5.11.2 quand il est installé : la version de sécurité du 2026-12-15
+  corrige les avis sur les versions jusqu'à la 5.11.1, dont des actions personnalisées et des formulaires imbriqués qui
+  passent outre `setEntityPermission()` ou les voteurs `EA_ACCESS_ENTITY`, la recherche, les filtres et le tri qui
+  lisent des champs restreints, et des fichiers téléversés enregistrés sous une extension exécutable ou HTML. Les 22
+  avis du 2026-12-15, tous corrigés par la 5.11.2 : `GHSA-6f79-wg5c-74vr` et `GHSA-cvr9-v475-4f6g` (élevés) ;
+  `GHSA-3cr4-466w-9j8g`, `GHSA-3mpj-pg6f-9x92`, `GHSA-56hr-3hgv-4vhj`, `GHSA-5gf3-4xf8-c4gv`, `GHSA-7cqh-6xmc-mc82`,
+  `GHSA-7jxc-c45j-363w`, `GHSA-8g6j-953x-4wh6`, `GHSA-8p36-cxcp-xg24`, `GHSA-f535-mffv-3hgr`, `GHSA-gv25-jrv5-cqj3`,
+  `GHSA-hrrm-67rx-mcwv`, `GHSA-hv2m-4qpv-pj6g`, `GHSA-qgg8-6wx2-m7vw`, `GHSA-rh3m-7xvp-gfxc`, `GHSA-w7f5-c3qg-37r8`,
+  `GHSA-wp2c-2c4w-fhmv` et `GHSA-xhhj-2rrf-xx5c` (moyens) ; `GHSA-2jh6-r7qp-8fg4`, `GHSA-3rf5-v82h-xgqv` et
+  `GHSA-84qg-g3px-fp77` (faibles).
+- Exige `phil/error-tracking` 0.1.3-alpha, publiée en même temps que cette version avec son correctif de sécurité (audit
+  P-52) ; les versions antérieures ne sont plus acceptées.
+
+### Modifié
+
+- `ErrorTrackingAdmin::menuItem()` pointe vers le contrôleur (`MenuItem::linkTo()` sur l'action `index`) plutôt que
+  vers la route d'un tableau de bord (`MenuItem::linkToRoute()`), comme les liens des autres bundles : le lien ouvre la
+  liste sur le tableau de bord qui affiche le menu, et la méthode ne prend plus le nom de la route du tableau de bord.
+  Elle rend un `ControllerMenuItem` au lieu d'un `RouteMenuItem`.
+- Accepte `phil/monitoring-bundle` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+- Accepte `phil/url` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.6.
 
 ## 0.1.5-alpha - 2026-12-11
 
