@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=31cc00b3af9b954f6ab158fe7bc19a31be3ff098ec91e9e4629c624f6147dfdf -->
+<!-- phil-dev source-sha256=07d507ddb82d90f659d022c40864bcc74bc5524b98e79ab0767c4c905b4756d9 -->
 # phil/error-tracking-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/error-tracking-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/error-tracking-bundle)
 
 **Les erreurs d'une application Symfony, capturées où qu'elles se produisent et gardées dans sa propre base de
 données.**
@@ -95,7 +97,7 @@ sont listés à `/admin/errors` pour `ROLE_ADMIN`.
 ## Prérequis
 
 PHP 8.5 ou plus récent, `phil/error-tracking`, `phil/ip-anonymizer`, `phil/url`, `phil/rate-limit`, Doctrine DBAL 4 et
-Symfony 8.2 ; voir [Installation](doc/fr/installation.md) pour les paquets facultatifs.
+Symfony 8.2.2 ; voir [Installation](doc/fr/installation.md) pour les paquets facultatifs.
 
 ## Contribuer
 

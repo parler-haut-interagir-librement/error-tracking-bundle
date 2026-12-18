@@ -1,5 +1,7 @@
 # phil/error-tracking-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/error-tracking-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/error-tracking-bundle)
+
 **The errors of a Symfony application, captured wherever they happen and kept in its own database.**
 
 phil/error-tracking-bundle brings `phil/error-tracking` into a Symfony application. The exception a request ends in,
@@ -89,7 +91,7 @@ groups are listed at `/admin/errors` for `ROLE_ADMIN`.
 ## Requirements
 
 PHP 8.5 or later, `phil/error-tracking`, `phil/ip-anonymizer`, `phil/url`, `phil/rate-limit`, Doctrine DBAL 4 and
-Symfony 8.2; see [Installation](doc/installation.md) for the optional packages.
+Symfony 8.2.2; see [Installation](doc/installation.md) for the optional packages.
 
 ## Contributing
 
