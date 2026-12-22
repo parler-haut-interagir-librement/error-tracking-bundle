@@ -45,7 +45,8 @@
         "doctrine/orm": "^3.8",
         "easycorp/easyadmin-bundle": "^5.11.2",
         "monolog/monolog": "^3.13",
-        "phil/monitoring-bundle": "^0.3@dev || ^0.4@dev",
+        "phil/dev-tools": "^0.9@alpha",
+        "phil/monitoring-bundle": "^0.5@dev",
         "phil/notifications-bundle": "^0.7@dev",
         "phil/privacy-bundle": "^0.6@dev",
         "phil/rate-limit-bundle": "^0.2@dev || ^0.3@dev",
@@ -74,12 +75,13 @@
         "symfony/ux-twig-component": "^3.9.1",
         "symfony/yaml": "^8.2",
         "twig/extra-bundle": "^3.31",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "conflict": {
         "easycorp/easyadmin-bundle": "<5.11.2",
         "symfony/routing": "<8.2.2",
-        "symfony/security-core": "<8.2.2"
+        "symfony/security-core": "<8.2.2",
+        "twig/twig": "<3.32.1"
     },
     "suggest": {
         "doctrine/orm": "For the tables added to the schema the ORM generates",
