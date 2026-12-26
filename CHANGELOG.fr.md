@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4ab14ed0a7ad47dec5fb3dbe992ecbf09daa638451f7b63ebdf58e3c009de6eb -->
+<!-- phil-dev source-sha256=d31677a745bf4aea3e336b1b7a82369b922d0c95e04a7f87db0639bacf1a4de5 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,55 @@
 Tous les changements notables de `phil/error-tracking-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+Voir [Mise à niveau](UPGRADE.fr.md).
+
+### Ajouté
+
+- `request_headers` nomme les en-têtes de la requête à garder en plus de ceux par défaut.
+- `browser.rate_limit.alerts` borne les nouveaux groupes qu'annoncent les rapports du navigateur, 10 par minute par
+  défaut, tous clients réunis.
+
+### Modifié
+
+- **Rupture** : exige `phil/error-tracking` 0.2, dont `ErrorStore` a deux méthodes de plus, et dont les événements ne
+  gardent que quelques en-têtes. Une application qui a son propre magasin les implémente.
+- Une exception dont la classe porte `#[WithHttpStatus]` sous 500, dont un accès refusé ou une connexion manquante, n'est
+  plus capturée, sauf si `capture.http.client_errors` vaut true. Le gestionnaire Monolog laisse de côté les exceptions
+  d'erreurs du client par la même règle : le noyau journalise une 404 au niveau `error`, et elle entrait par là.
+- Les dépendances de développement acceptent `phil/rate-limit-bundle` 0.4, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.3.3.
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.8, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+- Accepte `phil/rate-limit` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.3.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- Les dépendances de développement acceptent `phil/monitoring-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.5.
+
+### Corrigé
+
+- Une erreur journalisée dans une transaction ensuite annulée n'est plus perdue : l'écouteur qui reçoit la même exception
+  par la suite la capture de nouveau.
+- Une capture qui échoue dans une transaction de l'application ne la gâche plus : sur PostgreSQL, deux premiers événements
+  simultanés ou une table absente faisaient échouer chaque écriture suivante de l'application.
+- Un événement et son groupe sont écrits ensemble ou pas du tout : un groupe écrit sans son événement n'alertait jamais.
+- Un groupe résolu ou ignoré pendant la capture d'un de ses événements revenait à son ancien statut.
+
+### Sécurité
+
+- Le jeton d'un chemin déclaré dans `token_path_prefixes` ne reste plus dans les cadres, le coupable et l'alerte d'une
+  erreur levée par un script écrit dans la page, ni dans les en-têtes `HX-Current-URL` et `X-Original-URL`. L'adresse
+  brute du client et les jetons que portaient d'autres en-têtes ne sont plus gardés. Ce qui est déjà dans le magasin y
+  reste jusqu'à la purge : voir [Mise à niveau](UPGRADE.fr.md).
+- Une alerte envoyée à un salon de clavardage n'appelle plus ses membres et ne cache plus une adresse derrière un autre
+  libellé : n'importe qui pouvait écrire un tel texte dans le rapport d'un navigateur.
+- La limite des rapports du navigateur compte un client IPv6 par son réseau de 64 bits : une machine la dépassait en
+  changeant d'adresse. Les comptes repartent une fois à zéro.
+- Refuse `phil/notifications-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.2.3-alpha - 2026-12-22
 
