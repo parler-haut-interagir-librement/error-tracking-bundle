@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d31677a745bf4aea3e336b1b7a82369b922d0c95e04a7f87db0639bacf1a4de5 -->
+<!-- phil-dev source-sha256=d3c6873ef29c1da0d9ed87b9d0148b672eaf4fbaaa57df99323d9d9f66f60237 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `phil/error-tracking-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-29
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/error-tracking.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
+- Un tableau large défile dans son propre cadre, que le clavier atteint, au lieu d'élargir la page.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.9, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- Refuse `phil/notifications-bundle` avant la 0.9.0-alpha, sa dernière version de sécurité, quand il est installé ;
+  les versions antérieures ne sont plus acceptées.
+- Exige `phil/error-tracking` 0.2.1-alpha, sa dernière version de sécurité ; les versions plus anciennes ne sont plus
+  acceptées.
 
 ## 0.3.0-alpha - 2026-12-26
 
